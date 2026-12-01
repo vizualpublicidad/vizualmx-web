@@ -29,39 +29,37 @@ body:before{content:"";position:fixed;inset:-30%;pointer-events:none;background:
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 .qr-details{margin-top:10px;text-align:center;color:#c6d6e4;font-size:13px}.qr-details summary{padding:13px;border:1px solid var(--border);border-radius:11px;cursor:pointer}.qr-details img{display:block;width:184px;height:184px;margin:16px auto 8px;border-radius:8px}.qr-details a{color:var(--blue);display:block;margin-bottom:12px}.qr-details summary:focus-visible{outline:2px solid #ccecff;outline-offset:3px}
 
-/* Ambient lighting preview — card only, no external assets. */
-body:before {
-  inset:-24%;
-  background:
-    radial-gradient(ellipse at 22% 28%, rgba(19,101,185,.42) 0%, rgba(12,55,108,.22) 25%, transparent 54%),
-    radial-gradient(ellipse at 77% 76%, rgba(25,77,151,.35) 0%, rgba(11,40,83,.18) 30%, transparent 55%);
-  animation:ambient 17s ease-in-out infinite alternate;
-  will-change:transform,opacity;
+
+/* Floating particles: the same visual language and drift as the VIZUAL homepage,
+   positioned inside the contact section, not behind the opaque card. */
+body:before { animation:none; }
+.content {position:relative;isolation:isolate;background:linear-gradient(180deg,transparent,#07111b38 48%,transparent);}
+.card-particles {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+.card-particles .tech-particle {
+  position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;
+  border-radius:50%;background:#61c9f5;box-shadow:0 0 10px 2px #169de888;
+  opacity:.65;animation:tech-drift 10s ease-in-out var(--delay) infinite alternate;
 }
-@keyframes ambient {
-  0% {transform:translate3d(-9%,-6%,0) scale(1.02);opacity:.72}
-  50% {opacity:1}
-  100% {transform:translate3d(12%,9%,0) scale(1.14);opacity:.86}
+.card-particles .tech-particle:nth-child(3n) {width:4px;height:4px;background:#8adfff;}
+.card-particles .tech-particle:nth-child(4n) {animation-duration:8s;}
+.card-particles .tech-particle:nth-child(5n) {animation-duration:13s;}
+@keyframes tech-drift {
+  from {transform:translate3d(-24px,42px,0);opacity:.28;}
+  to {transform:translate3d(44px,-66px,0);opacity:.82;}
 }
-.card {
-  isolation:isolate;
-  background:linear-gradient(165deg,#111a25eb,#090d14e8 36%,#0b111be0);
-}
-.card:before {
-  content:"";position:absolute;inset:24% -50% -10%;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 20% 32%,rgba(22,98,177,.32),transparent 39%),
-    radial-gradient(ellipse at 82% 67%,rgba(31,73,153,.27),transparent 42%);
-  animation:card-ambient 14s ease-in-out infinite alternate;
-  will-change:transform,opacity;
-}
-@keyframes card-ambient {
-  0% {transform:translate3d(-16%,-4%,0) scale(1.02);opacity:.65}
-  50% {opacity:1}
-  100% {transform:translate3d(16%,6%,0) scale(1.12);opacity:.85}
+.content > :not(.card-particles) {position:relative;z-index:1;}
+/* Translucent secondary buttons let the blue points remain visible underneath;
+   primary contact action and QR image stay opaque. */
+.action:not(.primary) {background:rgba(16,26,40,.64);}
+.action:not(.primary):hover,.action:not(.primary):focus-visible {background:rgba(24,43,64,.86);}
+.footer-socials a {background:rgba(19,33,49,.72);}
+.share,.qr-details summary {background:rgba(12,23,35,.40);}
+@media(max-width:480px){
+  .card-particles .tech-particle {width:3px;height:3px;box-shadow:0 0 9px 2px #169de888;}
+  .card-particles .tech-particle:nth-child(3n){width:4px;height:4px;}
 }
 @media(prefers-reduced-motion:reduce){
-  body:before,.card:before{animation:none!important;will-change:auto;opacity:.8}
+  .card-particles .tech-particle {animation:none!important;opacity:.45;}
 }
 </style>
 </head><body>
@@ -71,6 +69,7 @@ body:before {
 <header class="identity"><p class="role">Director Creativo</p><h1>Carlo Bejarano</h1><p class="tag">Marca · Tecnología · Crecimiento</p></header>
 <a class="brand" href="https://vizualmx.com/" aria-label="Visitar VIZUAL Business Solutions"><img src="/assets/vizual-business-solutions.png" width="1200" height="226" alt="VIZUAL Business Solutions"></a>
 <div class="content">
+<div class="card-particles" aria-hidden="true"><i class="tech-particle" style="--x:7%;--y:18%;--delay:-0s;--duration:24s"></i><i class="tech-particle" style="--x:19%;--y:67%;--delay:-3s;--duration:30s"></i><i class="tech-particle" style="--x:31%;--y:35%;--delay:-6s;--duration:36s"></i><i class="tech-particle" style="--x:45%;--y:86%;--delay:-9s;--duration:42s"></i><i class="tech-particle" style="--x:58%;--y:14%;--delay:-12s;--duration:24s"></i><i class="tech-particle" style="--x:69%;--y:57%;--delay:-15s;--duration:30s"></i><i class="tech-particle" style="--x:82%;--y:27%;--delay:-18s;--duration:36s"></i><i class="tech-particle" style="--x:94%;--y:76%;--delay:-21s;--duration:42s"></i><i class="tech-particle" style="--x:12%;--y:92%;--delay:-24s;--duration:24s"></i><i class="tech-particle" style="--x:54%;--y:48%;--delay:-27s;--duration:30s"></i><i class="tech-particle" style="--x:76%;--y:91%;--delay:-30s;--duration:36s"></i><i class="tech-particle" style="--x:90%;--y:8%;--delay:-33s;--duration:42s"></i><i class="tech-particle" style="--x:5%;--y:9%;--delay:-1.0s;--duration:8s"></i><i class="tech-particle" style="--x:95%;--y:14%;--delay:-2.7s;--duration:9s"></i><i class="tech-particle" style="--x:11%;--y:26%;--delay:-4.4s;--duration:10s"></i><i class="tech-particle" style="--x:89%;--y:33%;--delay:-6.1s;--duration:11s"></i><i class="tech-particle" style="--x:4%;--y:47%;--delay:-7.8s;--duration:12s"></i><i class="tech-particle" style="--x:96%;--y:56%;--delay:-9.5s;--duration:13s"></i><i class="tech-particle" style="--x:8%;--y:68%;--delay:-11.2s;--duration:8s"></i><i class="tech-particle" style="--x:93%;--y:86%;--delay:-12.9s;--duration:9s"></i><i class="tech-particle" style="--x:21%;--y:79%;--delay:-14.6s;--duration:10s"></i><i class="tech-particle" style="--x:79%;--y:63%;--delay:-16.3s;--duration:11s"></i><i class="tech-particle" style="--x:36%;--y:19%;--delay:-18.0s;--duration:12s"></i><i class="tech-particle" style="--x:66%;--y:91%;--delay:-19.7s;--duration:13s"></i><i class="tech-particle" style="--x:40%;--y:56%;--delay:-21.4s;--duration:8s"></i><i class="tech-particle" style="--x:63%;--y:37%;--delay:-23.1s;--duration:9s"></i><i class="tech-particle" style="--x:27%;--y:95%;--delay:-24.8s;--duration:10s"></i><i class="tech-particle" style="--x:74%;--y:7%;--delay:-26.5s;--duration:11s"></i></div>
 <div class="actions">
 <a class="action primary" href="/assets/carlobejarano.vcf" download="Carlo-Bejarano.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="2.5"/><path d="M7 17c0-5 10-5 10 0m4-12h2m-2 5h2m-2 5h2"/></svg><span>Guardar contacto</span><span class="arrow" aria-hidden="true">↓</span></a>
 <a class="action " href="https://wa.me/526861992711?text=Hola%2C%20Carlo.%20Me%20gustar%C3%ADa%20platicar%20sobre%20un%20proyecto."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L4 20l1.2-3.8a8.5 8.5 0 1 1 15.3-4.7Z"/><path d="M9 8.5c0 3.6 3 6.6 6.6 6.6l1-1.5-2.8-1.5-.9 1c-1.4-.5-2.3-1.4-2.8-2.8l1-1L9.6 7l-.6 1.5Z"/></svg><span>Enviar WhatsApp</span><span class="arrow" aria-hidden="true">↗</span></a>
