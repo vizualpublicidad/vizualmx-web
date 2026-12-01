@@ -1,0 +1,26 @@
+{
+  "id": "/carlobejarano",
+  "name": "Carlo Bejarano | VIZUAL",
+  "short_name": "Carlo Bejarano",
+  "description": "Tarjeta digital de contacto",
+  "lang": "es-MX",
+  "start_url": "/carlobejarano",
+  "scope": "/carlobejarano",
+  "display": "standalone",
+  "background_color": "#080b11",
+  "theme_color": "#080b11",
+  "icons": [
+    {
+      "src": "/assets/carlobejarano-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/carlobejarano-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
