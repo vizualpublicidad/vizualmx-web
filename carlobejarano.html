@@ -28,6 +28,41 @@ body:before{content:"";position:fixed;inset:-30%;pointer-events:none;background:
 @media(max-width:480px){body{padding:0 0 20px}.shell{max-width:100%}.card{border-radius:0 0 24px 24px;border-width:0 0 1px}.preview{padding:10px;margin:0}.content{padding-inline:22px}.identity{padding-inline:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 .qr-details{margin-top:10px;text-align:center;color:#c6d6e4;font-size:13px}.qr-details summary{padding:13px;border:1px solid var(--border);border-radius:11px;cursor:pointer}.qr-details img{display:block;width:184px;height:184px;margin:16px auto 8px;border-radius:8px}.qr-details a{color:var(--blue);display:block;margin-bottom:12px}.qr-details summary:focus-visible{outline:2px solid #ccecff;outline-offset:3px}
+
+/* Ambient lighting preview — card only, no external assets. */
+body:before {
+  inset:-24%;
+  background:
+    radial-gradient(ellipse at 22% 28%, rgba(19,101,185,.42) 0%, rgba(12,55,108,.22) 25%, transparent 54%),
+    radial-gradient(ellipse at 77% 76%, rgba(25,77,151,.35) 0%, rgba(11,40,83,.18) 30%, transparent 55%);
+  animation:ambient 17s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+@keyframes ambient {
+  0% {transform:translate3d(-9%,-6%,0) scale(1.02);opacity:.72}
+  50% {opacity:1}
+  100% {transform:translate3d(12%,9%,0) scale(1.14);opacity:.86}
+}
+.card {
+  isolation:isolate;
+  background:linear-gradient(165deg,#111a25eb,#090d14e8 36%,#0b111be0);
+}
+.card:before {
+  content:"";position:absolute;inset:24% -50% -10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 32%,rgba(22,98,177,.32),transparent 39%),
+    radial-gradient(ellipse at 82% 67%,rgba(31,73,153,.27),transparent 42%);
+  animation:card-ambient 14s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+@keyframes card-ambient {
+  0% {transform:translate3d(-16%,-4%,0) scale(1.02);opacity:.65}
+  50% {opacity:1}
+  100% {transform:translate3d(16%,6%,0) scale(1.12);opacity:.85}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,.card:before{animation:none!important;will-change:auto;opacity:.8}
+}
 </style>
 </head><body>
 <main class="shell">
