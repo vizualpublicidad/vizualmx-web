@@ -11,5 +11,6 @@
       "destination": "https://vizual-agenda-demo-estetica.vercel.app/velaire-logo.webp"
     }
   ],
-  "buildCommand": "npx --yes --package=sharp-cli@5.2.0 sharp -i assets/carlobejarano.png -o assets/carlobejarano-social.jpg -f jpeg -q 78 resize 800 800"
+  "buildCommand": "npx --yes --package=sharp-cli@5.2.0 sharp -i assets/carlobejarano.png -o assets/carlobejarano-social.jpg -f jpeg -q 78 resize 800 800",
+  "outputDirectory": "."
 }
