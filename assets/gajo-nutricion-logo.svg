@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 92" role="img" aria-labelledby="title">
+<title id="title">Gajo · Nutrición</title>
+<rect x="2" y="6" width="76" height="76" rx="20" fill="#233c2b"/>
+<path d="M17 34h46a23 23 0 0 1-46 0Z" fill="#edb45c"/>
+<path d="M40 36v21m0-21 14 15M40 36 26 51" fill="none" stroke="#233c2b" stroke-width="2.4"/>
+<path d="M40 27c4-7 10-9 16-8-2 5-7 8-16 8Z" fill="#dce994"/>
+<g fill="none" stroke="#233c2b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M125 15v28c0 11-6 16-15 16-5 0-10-2-13-5m28-27c0 7-6 13-14 13s-14-6-14-13 6-13 14-13 14 6 14 13Z"/>
+<path d="M166 15v25m0-13c0 7-6 13-14 13s-14-6-14-13 6-13 14-13 14 6 14 13Z"/>
+<path d="M185 15v33c0 7-4 11-11 11" />
+<path d="M229 27c0 8-6 14-14 14s-14-6-14-14 6-14 14-14 14 6 14 14Z"/>
+</g>
+<circle cx="185" cy="5" r="3.7" fill="#a85520"/><circle cx="242" cy="38" r="3.7" fill="#a85520"/>
+<text x="97" y="81" fill="#233c2b" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="4">NUTRICIÓN</text>
+</svg>
