@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ed">
+<meta name="robots" content="noindex">
+<title>VELAIRE Medicina Estética — Demo VIZUAL</title>
+<meta name="description" content="Demo ficticia de tarjeta digital premium con agenda por WhatsApp para medicina estética.">
+<style>
+:root{--ink:#211d1b;--muted:#8f8580;--paper:#f7f2ed;--line:#e8ddd5;--rose:#efc4bd;--rose2:#f6ddd8;--dark:#211d1b;--white:#fffdfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#ece4dd;color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a{font:inherit}.wrap{max-width:540px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#faf7f3 0,#f1e9e2 100%);box-shadow:0 0 80px rgba(50,38,30,.13);position:relative;overflow:hidden;padding-bottom:110px}
+.demo{background:#1e1b1a;color:#fff;text-align:center;padding:9px 16px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.lang{display:flex;justify-content:center;gap:12px;padding:22px 20px 10px}.lang button{border:1px solid #ded4cc;background:#faf7f3;color:#2b2725;border-radius:28px;padding:12px 24px;font-size:15px;text-decoration:underline;cursor:pointer}.lang button.active{background:#231f1d;color:#fff;border-color:#231f1d}
+.hero{margin:12px 22px 20px;border:1px solid #e4dad2;border-radius:18px;background:radial-gradient(circle at 50% 20%,rgba(255,255,255,.98),rgba(255,255,255,.72) 47%,rgba(238,228,219,.68) 100%);padding:42px 26px 34px;text-align:center;box-shadow:0 15px 34px rgba(55,42,34,.07)}
+.brandlogo{display:block;width:100%;max-width:440px;height:auto;margin:0 auto 16px;border-radius:0;background:transparent!important;box-shadow:none!important;object-fit:contain;mix-blend-mode:multiply}
+.brandlogo-shine{position:relative;display:block;width:100%;max-width:440px;margin:0 auto 16px;overflow:hidden}
+.brandlogo-shine .brandlogo{margin:0 auto}
+.brandlogo-shine::after{
+  content:"";position:absolute;top:-35%;left:-42%;width:26%;height:170%;
+  transform:rotate(17deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.08) 30%,rgba(255,255,255,.70) 50%,rgba(255,255,255,.08) 70%,rgba(255,255,255,0));
+  filter:blur(1px);
+  mix-blend-mode:screen;
+  animation:velaireLogoShine 9s ease-in-out 1.5s infinite;
+  pointer-events:none
+}
+@keyframes velaireLogoShine{
+  0%{left:-42%;opacity:0}
+  7%{opacity:.82}
+  25%{left:118%;opacity:.82}
+  34%,100%{left:118%;opacity:0}
+}.brandmark{width:72px;height:72px;border:1px solid #baa79b;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-family:Georgia,serif;font-size:28px;letter-spacing:-2px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:34px;letter-spacing:.08em;margin:0}.hero .sub{font-size:11px;letter-spacing:.32em;text-transform:uppercase;margin-top:8px;color:#685f59}.hero .place{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#9e9187;margin-top:25px}.hero .tag{font-family:Georgia,serif;font-style:italic;font-size:29px;line-height:1.05;margin:32px 0 22px}.service-strip{border-top:1px solid #cfc2b9;border-bottom:1px solid #cfc2b9;padding:13px 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:#625a54}
+
+.actions{padding:4px 22px 24px}
+.primary-card{width:100%;min-height:138px;display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#241f1d,#1c1918);color:#fff;border:0;border-radius:10px;padding:22px 22px;text-decoration:none;box-shadow:0 16px 34px rgba(34,30,28,.20);cursor:pointer;text-align:left}
+.primary-card .ico{width:52px;height:52px;min-width:52px;border-radius:16px;background:transparent;display:grid;place-items:center;color:var(--rose)}
+.primary-card .ico svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8}
+.primary-card .txt{flex:1}
+.primary-card b{display:block;font-family:Georgia,serif;font-size:25px;font-weight:500;line-height:1.08;margin-bottom:7px}
+.primary-card .subline{font-size:13px;color:#cfc3bd;line-height:1.35}
+.primary-card .arrow{width:52px;height:52px;min-width:52px;border:1px solid #5d514b;border-radius:50%;display:grid;place-items:center;color:var(--rose)}
+.primary-card .arrow svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+.longbtn{margin-top:14px;min-height:98px;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #eee5df;border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:0 9px 22px rgba(48,37,30,.06)}
+.longbtn .round{width:54px;height:54px;min-width:54px;border-radius:50%;background:var(--rose2);display:grid;place-items:center;color:#2b2522}
+.longbtn .round svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8}
+.longbtn .txt{flex:1}.longbtn b{display:block;font-size:18px;font-weight:500}.longbtn small{display:block;color:var(--muted);margin-top:4px;font-size:13px}.longbtn .go{width:38px;height:38px;display:grid;place-items:center;color:#9b9088}.longbtn .go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+.eval{margin:18px 22px 38px;background:linear-gradient(145deg,#f7d7d1,#f1c8c0);border-radius:18px;padding:34px 25px;text-align:center;box-shadow:0 12px 30px rgba(116,77,66,.08)}.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase}.eval h2,.heading h2{font-family:Georgia,serif;font-weight:500}.eval h2{font-size:35px;line-height:1.02;margin:14px 0}.eval p{line-height:1.65;color:#5d514b;margin:0 auto 20px;max-width:390px}.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pill{border:1px solid #c7a39a;border-radius:30px;padding:9px 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.16)}
+.heading{text-align:center;padding:0 22px 18px}.heading h2{font-size:36px;margin:0 0 8px}.heading p{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:#9a8e84;margin:0}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:0 22px 16px;scrollbar-width:none;position:sticky;top:0;z-index:3;background:linear-gradient(180deg,rgba(247,242,237,.98),rgba(247,242,237,.90))}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border:1px solid #e3d9d1;background:#fff;border-radius:28px;padding:12px 17px;font-size:14px;cursor:pointer}.tab.active{background:#241f1d;color:#fff;border-color:#241f1d}.count{margin-left:8px;display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:50%;background:#f6d8d2;color:#3b302b;font-size:11px}.tab.active .count{background:#efc0b6}
+.treatments{padding:0 22px}.cat-title{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:22px;margin:8px 0 18px;color:#534a44}.cat-title span{font-family:Inter,sans-serif;font-style:normal;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9b8e85}
+.treatment{position:relative;background:rgba(255,255,255,.95);border:1px solid #eee5de;border-radius:16px;padding:18px 18px 18px 23px;margin-bottom:12px;box-shadow:0 8px 22px rgba(50,38,30,.055);overflow:hidden}.treatment:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#f2c6bf}.tr-main{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.treatment h3{font-family:Georgia,serif;font-size:22px;font-weight:500;margin:0 0 5px}.desc{font-size:14px;color:#968b83;line-height:1.4}.duration{margin-top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7f7771}.price{font-size:24px;font-weight:700;white-space:nowrap}.price small{font-size:10px;letter-spacing:.12em;color:#83786f}.free{display:inline-block;background:#f7ddd7;padding:5px 9px;border-radius:20px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.about{margin:38px 22px 18px;background:#fff;border:1px solid #ece2da;border-radius:18px;padding:24px}.about h3{font-family:Georgia,serif;font-size:27px;font-weight:500;margin:0 0 10px}.about p{color:#776d66;line-height:1.6;font-size:14px}.specialist{display:flex;gap:15px;margin-top:17px;align-items:center}.avatar{width:72px;height:84px;border-radius:36px 36px 16px 16px;background:linear-gradient(160deg,#d9b5a8,#f0ded5);position:relative;overflow:hidden}.avatar:before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:#b78674;left:17px;top:12px}.avatar:after{content:"";position:absolute;width:62px;height:56px;border-radius:32px 32px 10px 10px;background:#fff;left:5px;bottom:-10px}.specialist b{display:block;font-size:15px}.specialist small{color:#948980}
+.location{margin:14px 22px;background:#eee6df;border-radius:18px;padding:22px}.location h3{font-family:Georgia,serif;font-size:25px;margin:0 0 8px;font-weight:500}.location p{color:#756b64;line-height:1.6;font-size:13px}.mapfake{height:130px;border-radius:14px;background:linear-gradient(135deg,#d9d1ca,#f7f3ef);display:grid;place-items:center;margin-top:13px;color:#756b64;font-size:13px;border:1px solid #e4dbd3}.footer{text-align:center;color:#978c84;font-size:10px;line-height:1.6;padding:28px 35px}
+.floating{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(390px,calc(100% - 44px));max-width:calc(540px - 44px);z-index:9;border:0;background:#241f1d;color:#fff;border-radius:40px;padding:16px 20px;box-shadow:0 14px 38px rgba(28,23,20,.3);font-size:15px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}.floating svg{width:20px;height:20px;stroke:var(--rose);fill:none;stroke-width:1.8;vertical-align:-4px;margin-right:10px}
+.overlay{position:fixed;inset:0;background:rgba(20,16,14,.58);display:none;align-items:center;justify-content:center;z-index:20;padding:max(18px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));overscroll-behavior:contain}.overlay.open{display:flex}.sheet{width:min(540px,100%);max-height:calc(100dvh - max(36px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 24px));background:#fbfaf8;border-radius:26px;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.28);scrollbar-width:thin}.sheethead{position:sticky;top:0;background:rgba(251,250,248,.98);backdrop-filter:blur(16px);display:flex;justify-content:space-between;align-items:center;min-height:72px;padding:16px 18px;border-bottom:1px solid var(--line);z-index:5}.sheethead b{font-size:16px}.close{width:42px;height:42px;min-width:42px;border-radius:50%;border:1px solid #e4d9d1;background:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(35,29,25,.05)}.progress{display:flex;gap:10px;padding:18px 20px 2px}.progress i{height:4px;flex:1;border-radius:20px;background:#ddd5ce}.progress i.on{background:#2c2723}.step{display:none;padding:20px 20px 34px}.step.on{display:block;animation:stepIn .22s ease both}@keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}.step h4{font-family:Georgia,serif;font-size:27px;font-weight:500;margin:6px 0 16px}.choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 15px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}.choice.selected{border-color:#a77e70;box-shadow:0 0 0 2px rgba(167,126,112,.12)}.choice b{font-size:14px}.choice small{color:var(--muted)}.dategrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.datebtn,.timebtn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px}.datebtn.selected,.timebtn.selected{background:#2b2622;color:#fff;border-color:#2b2622}.datebtn b,.datebtn small{display:block}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.field{display:block;margin:12px 0}.field span{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#fff;font-size:16px}.phonebox{width:100%;min-height:64px;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.phonebox input{border:0;border-radius:0;min-width:0;padding:16px 14px;font-size:16px;outline:none;background:transparent}.countrybtn{border:0;background:transparent;display:flex;align-items:center;gap:8px;padding:0 14px 0 16px;height:64px;cursor:pointer;color:var(--ink);font-weight:650;white-space:nowrap}.countrybtn .flag{font-size:22px;line-height:1}.countrybtn .dial{font-size:17px}.countrybtn .chev{font-size:18px;color:#81756d;transform:translateY(-1px)}.phoneDivider{width:1px;height:32px;background:#e4d9d1;flex:0 0 1px}.countryOverlay{position:fixed;inset:0;background:rgba(20,16,14,.58);display:none;align-items:center;justify-content:center;z-index:40;padding:max(18px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))}.countryOverlay.open{display:flex}.countrySheet{width:min(500px,100%);max-height:min(78dvh,720px);background:#26292f;color:#f6f6f7;border-radius:26px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.34)}.countryHead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.12);position:sticky;top:0;background:#26292f;z-index:2}.countryHead b{font-size:16px}.countryClose{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font-size:22px;display:grid;place-items:center}.countryList{overflow:auto;max-height:calc(min(78dvh,720px) - 77px)}.countryOption{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:#26292f;color:#f4f4f5;display:flex;align-items:center;gap:14px;padding:17px 20px;text-align:left;cursor:pointer}.countryOption:last-child{border-bottom:0}.countryOption .cflag{font-size:24px}.countryOption .cname{font-size:17px;flex:1}.countryOption .cdial{font-size:17px;color:#d9d9dc}.countryOption .radio{width:22px;height:22px;border:2px solid #c7cad0;border-radius:50%;position:relative}.countryOption.selected .radio{border-color:#9ec0ff}.countryOption.selected .radio:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#9ec0ff}.next{margin-top:18px;width:100%;padding:15px;border:0;border-radius:15px;background:#241f1c;color:#fff;font-size:15px;font-weight:700}.next:disabled{opacity:.35}.summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;line-height:1.7;font-size:14px}.wa{background:#1e9857}.ghost{background:#fff;color:#251f1b;border:1px solid var(--line);margin-top:10px}.tiny{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.hidden{display:none!important}
+@media(min-width:700px){.overlay{padding:30px}.sheet{border-radius:28px;max-height:88vh}}
+
+/* === VIZUAL refinements 2026-11-13 === */
+.primary-card{position:relative;overflow:hidden}
+.primary-card::after{
+  content:"";position:absolute;top:-30%;left:-45%;width:38%;height:160%;
+  transform:rotate(18deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.035) 34%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.035) 66%,rgba(255,255,255,0));
+  animation:vizualShine 8s ease-in-out infinite;pointer-events:none
+}
+@keyframes vizualShine{
+  0%{left:-45%;opacity:0}
+  8%{opacity:1}
+  30%{left:118%;opacity:1}
+  42%,100%{left:118%;opacity:0}
+}
+.primary-card .ico svg,.primary-card .arrow svg,.longbtn .round svg,.longbtn .go svg,.floating svg,.utility-icon svg{
+  stroke-width:1.35!important;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke
+}
+.primary-card .ico svg{width:26px;height:26px}
+.longbtn .round svg{width:24px;height:24px}
+.bottom-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 22px 16px}
+.utility-card{min-height:132px;border:1px solid #e8ddd5;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;color:#231f1d;box-shadow:0 8px 24px rgba(40,30,24,.055);cursor:pointer}
+.utility-icon{width:62px;height:62px;border-radius:50%;background:#f4ddd8;border:1px solid #e4c9c2;display:grid;place-items:center}
+.utility-icon svg{width:26px;height:26px;fill:none;stroke:currentColor}
+.utility-label{font-size:12px;letter-spacing:.12em;font-weight:500;text-align:center}
+
+.eval{position:relative;overflow:hidden}
+.eval::after{
+  content:"";position:absolute;top:-35%;left:-55%;width:34%;height:175%;
+  transform:rotate(17deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.025) 30%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.025) 70%,rgba(255,255,255,0));
+  animation:evalShine 11.5s ease-in-out 1.9s infinite;pointer-events:none
+}
+@keyframes evalShine{
+  0%{left:-55%;opacity:0}
+  6%{opacity:.9}
+  24%{left:120%;opacity:.9}
+  34%,100%{left:120%;opacity:0}
+}
+
+@media(max-width:430px){.utility-card{min-height:120px}.utility-label{font-size:11px}}
+@media(min-width:1100px){
+  body{background:radial-gradient(circle at 50% 18%,rgba(249,242,237,.94),rgba(239,232,225,.92) 58%,#eae1d9 100%)}
+  .wrap{max-width:none;width:100%;margin:0;background:transparent;box-shadow:none;overflow:visible;padding-bottom:120px}
+  .lang,.actions,.heading,.tabs,.treatments,.bottom-actions,.footer{width:540px;max-width:calc(100% - 44px);margin-left:auto;margin-right:auto}
+  .hero,.eval,.about,.location{width:496px;max-width:calc(100% - 44px);margin-left:auto;margin-right:auto}
+  .actions,.treatments{padding-left:0;padding-right:0}
+  .tabs{padding-left:0;padding-right:0;background:transparent}
+  .heading{padding-left:0;padding-right:0}
+}
+
+
+/* === Mobile first-fold compacting === */
+@media(max-width:699px){
+  /* Remove demo banner from the valuable first viewport; disclosure remains in footer */
+  .demo{display:none}
+
+  .lang{padding:18px 20px 8px;gap:10px}
+  .lang button{padding:10px 22px;font-size:14px}
+
+  .hero{
+    margin:8px 34px 14px;
+    padding:24px 22px 20px;
+    border-radius:10px;
+  }
+  .brandmark{
+    width:52px;height:52px;margin:0 auto 12px;
+    font-size:22px;
+  }
+  .hero h1{font-size:28px}
+  .hero .sub{font-size:9px;letter-spacing:.28em;margin-top:5px}
+  .hero .place{font-size:9px;letter-spacing:.25em;margin-top:14px}
+  .hero .tag{
+    font-size:25px;line-height:1.02;
+    margin:20px 0 14px;
+  }
+  .service-strip{
+    padding:9px 0;
+    font-size:9px;
+    letter-spacing:.16em;
+    gap:10px;
+  }
+
+  .actions{padding:2px 34px 18px}
+  .primary-card{
+    min-height:112px;
+    padding:17px 18px;
+    gap:12px;
+    border-radius:9px;
+  }
+  .primary-card .ico{
+    width:38px;height:38px;min-width:38px;
+  }
+  .primary-card .ico svg{width:23px;height:23px}
+  .primary-card b{
+    font-size:22px;
+    margin-bottom:5px;
+  }
+  .primary-card .subline{
+    font-size:11.5px;
+    line-height:1.3;
+  }
+  .primary-card .arrow{
+    width:44px;height:44px;min-width:44px;
+  }
+  .primary-card .arrow svg{width:18px;height:18px}
+
+  .longbtn{
+    margin-top:10px;
+    min-height:76px;
+    padding:11px 14px;
+    gap:12px;
+    border-radius:9px;
+  }
+  .longbtn .round{
+    width:44px;height:44px;min-width:44px;
+  }
+  .longbtn .round svg{width:22px;height:22px}
+  .longbtn b{font-size:16px}
+  .longbtn small{font-size:11.5px;margin-top:2px}
+  .longbtn .go{width:28px;height:28px}
+  .longbtn .go svg{width:15px;height:15px}
+
+  .eval{
+    margin:12px 34px 30px;
+    padding:27px 22px;
+    border-radius:10px;
+  }
+  .eval h2{font-size:30px}
+  .eval p{font-size:13px;line-height:1.5}
+
+  .floating{
+    width:min(360px,calc(100% - 68px));
+    padding:14px 18px;
+    font-size:13px;
+  }
+}
+
+
+/* floating visibility controller */
+.floating{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(12px);transition:opacity .28s ease,transform .28s ease,visibility .28s}
+.floating.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+
+/* fix tabs clipping on mobile */
+@media(max-width:699px){
+  .tabs{
+    padding-left:34px;
+    padding-right:34px;
+    gap:8px;
+    overflow-x:auto;
+    scroll-padding-left:34px;
+    scroll-padding-right:34px;
+  }
+  .tab{
+    flex:0 0 auto;
+    max-width:none;
+  }
+  .tabs::after{
+    content:"";
+    flex:0 0 26px;
+  }
+}
+
+
+/* sharper corners */
+.primary-card,
+.longbtn,
+.eval,
+.about,
+.location,
+.utility-card,
+.treatment{
+  border-radius:6px!important;
+}
+.hero{
+  border-radius:7px!important;
+}
+
+
+/* === tighter mobile scale v2 === */
+@media(max-width:699px){
+  .lang{
+    padding:14px 20px 7px;
+    gap:8px;
+  }
+  .lang button{
+    padding:9px 19px;
+    font-size:13px;
+  }
+
+  .hero,
+  .actions,
+  .eval,
+  .heading,
+  .tabs,
+  .treatments,
+  .about,
+  .location,
+  .bottom-actions,
+  .footer{
+    width:calc(100% - 52px);
+    max-width:none;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .hero{
+    margin-top:7px;
+    margin-bottom:12px;
+    padding:18px 18px 16px;
+  }
+  .brandmark{
+    width:44px;
+    height:44px;
+    margin:0 auto 9px;
+    font-size:19px;
+  }
+  .hero h1{
+    font-size:24px;
+    line-height:1;
+  }
+  .hero .sub{
+    font-size:8px;
+    letter-spacing:.25em;
+    margin-top:4px;
+  }
+  .hero .place{
+    font-size:8px;
+    letter-spacing:.22em;
+    margin-top:11px;
+  }
+  .hero .tag{
+    font-size:21px;
+    line-height:1.02;
+    margin:16px 0 11px;
+  }
+  .service-strip{
+    padding:7px 0;
+    font-size:8px;
+    letter-spacing:.14em;
+    gap:8px;
+  }
+
+  .actions{
+    padding:0 0 15px;
+  }
+  .primary-card{
+    min-height:94px;
+    padding:14px 16px;
+    gap:10px;
+  }
+  .primary-card .ico{
+    width:32px;
+    height:32px;
+    min-width:32px;
+  }
+  .primary-card .ico svg{
+    width:20px;
+    height:20px;
+  }
+  .primary-card b{
+    font-size:20px;
+    margin-bottom:3px;
+    line-height:1.04;
+  }
+  .primary-card .subline{
+    font-size:10.5px;
+    line-height:1.25;
+  }
+  .primary-card .arrow{
+    width:38px;
+    height:38px;
+    min-width:38px;
+  }
+  .primary-card .arrow svg{
+    width:16px;
+    height:16px;
+  }
+
+  .longbtn{
+    min-height:64px;
+    margin-top:8px;
+    padding:9px 12px;
+    gap:10px;
+  }
+  .longbtn .round{
+    width:38px;
+    height:38px;
+    min-width:38px;
+  }
+  .longbtn .round svg{
+    width:19px;
+    height:19px;
+  }
+  .longbtn b{
+    font-size:14.5px;
+  }
+  .longbtn small{
+    font-size:10.5px;
+    margin-top:1px;
+  }
+  .longbtn .go{
+    width:24px;
+    height:24px;
+  }
+
+  .eval{
+    margin-top:9px;
+    margin-bottom:24px;
+    padding:22px 18px;
+  }
+  .eval h2{
+    font-size:27px;
+    margin:10px 0;
+  }
+  .eval p{
+    font-size:12px;
+    line-height:1.45;
+    margin-bottom:14px;
+  }
+  .pill{
+    padding:7px 12px;
+    font-size:9px;
+  }
+
+  .heading{
+    padding-left:0;
+    padding-right:0;
+  }
+  .heading h2{
+    font-size:29px;
+  }
+
+  .tabs{
+    width:100%;
+    padding-left:26px;
+    padding-right:26px;
+  }
+  .tabs::after{
+    flex-basis:18px;
+  }
+
+  .treatments{
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .about,
+  .location{
+    margin-top:18px;
+  }
+
+  .bottom-actions{
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .floating{
+    width:calc(100% - 72px);
+    max-width:360px;
+    padding:12px 16px;
+    font-size:12px;
+  }
+}
+
+
+/* === exact shared mobile width === */
+@media(max-width:699px){
+  :root{--mobile-card-width:calc(100% - 68px)}
+
+  .hero,
+  .actions,
+  .eval,
+  .heading,
+  .treatments,
+  .about,
+  .location,
+  .bottom-actions,
+  .footer{
+    width:var(--mobile-card-width)!important;
+    max-width:none!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+
+  .hero{
+    margin-top:7px!important;
+    margin-bottom:12px!important;
+  }
+
+  .actions{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+
+  .primary-card,
+  .longbtn{
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+
+  .eval,
+  .about,
+  .location{
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+
+  .tabs{
+    width:100%!important;
+  }
+}
+
+
+/* === shared card width through tablet === */
+@media(max-width:1099px){
+  :root{--shared-card-width:calc(100% - 56px)}
+
+  .hero,
+  .actions,
+  .eval,
+  .heading,
+  .treatments,
+  .about,
+  .location,
+  .bottom-actions,
+  .footer{
+    width:var(--shared-card-width)!important;
+    max-width:none!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+
+  .actions{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+
+  .primary-card,
+  .longbtn{
+    width:100%!important;
+    box-sizing:border-box!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+
+  .hero{
+    box-sizing:border-box!important;
+  }
+}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="demo" data-es="Clínica ficticia · Demo funcional de VIZUAL" data-en="Fictional clinic · Functional VIZUAL demo">Clínica ficticia · Demo funcional de VIZUAL</div>
+
+<div class="lang"><button id="esBtn" class="active">Español</button><button id="enBtn">English</button></div>
+
+<section class="hero">
+ <div class="brandlogo-shine"><img class="brandlogo" src="/velaire-logo.webp" alt="VELAIRE Medicina Estética"></div><div class="place">Mexicali · Baja California</div>
+ <div class="tag" data-es="Belleza médica, resultados naturales." data-en="Medical beauty, natural results.">Belleza médica, resultados naturales.</div>
+ <div class="service-strip"><span>Inyectables</span><span>•</span><span>Faciales</span><span>•</span><span>Corporales</span><span>•</span><span>Láser</span></div>
+</section>
+
+<section class="actions">
+ <button class="primary-card" id="mainBookingCta" onclick="openBooking()">
+   <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7 3v5M17 3v5M3.5 9.5h17"/></svg></span>
+   <span class="txt"><b data-es="Agendar mi cita" data-en="Book my appointment">Agendar mi cita</b><span class="subline" data-es="Solicita fecha y hora; recepción confirma" data-en="Request a date and time; reception confirms">Solicita fecha y hora; recepción confirma</span></span>
+   <span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg></span>
+ </button>
+ <a class="longbtn" href="https://wa.me/?text=Hola%2C%20quisiera%20información%20sobre%20los%20tratamientos." target="_blank">
+   <span class="round"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.7 2.7 2.3 4.3 5 5"/></svg></span>
+   <span class="txt"><b>WhatsApp</b><small data-es="Canal de demostración · sin destinatario" data-en="Demo channel · no recipient">Canal de demostración · sin destinatario</small></span>
+   <span class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+ </a>
+ <a class="longbtn" href="#demo-contact" onclick="event.preventDefault();alert(lang==='es'?'Número ficticio de demostración.':'Fictional demo number.')">
+   <span class="round"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5c1.4 3 3 4.6 6 6l1.5-2 4 1.5v3c0 1.7-1.4 3-3 3C10 20.5 3.5 14 3.5 6.5c0-1.6 1.3-3 3-3Z"/></svg></span>
+   <span class="txt"><b data-es="Teléfono" data-en="Phone">Teléfono</b><small>686 000 0000</small></span>
+   <span class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+ </a>
+ <a class="longbtn" href="#demo-social" onclick="event.preventDefault();alert(lang==='es'?'Perfil ficticio de demostración.':'Fictional demo profile.')">
+   <span class="round"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+   <span class="txt"><b>Instagram</b><small>@velaire.estetica</small></span>
+   <span class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+ </a>
+</section>
+
+<section class="eval">
+ <div class="eyebrow" data-es="Antes de empezar" data-en="Before we begin">Antes de empezar</div>
+ <h2 data-es="Valoración estética inicial" data-en="Initial aesthetic assessment">Valoración estética inicial</h2>
+ <p data-es="Revisamos tus objetivos, te orientamos sobre opciones de tratamiento y armamos una recomendación personalizada. Sin compromiso." data-en="We review your goals, explain treatment options and prepare a personalized recommendation. No commitment.">Revisamos tus objetivos, te orientamos sobre opciones de tratamiento y armamos una recomendación personalizada. Sin compromiso.</p>
+ <div class="pills"><span class="pill" data-es="Inyectables" data-en="Injectables">Inyectables</span><span class="pill" data-es="Faciales" data-en="Facials">Faciales</span><span class="pill" data-es="Corporales" data-en="Body">Corporales</span><span class="pill" data-es="Láser" data-en="Laser">Láser</span></div>
+</section>
+
+<section class="heading"><h2 data-es="Nuestros tratamientos" data-en="Our treatments">Nuestros tratamientos</h2><p data-es="Precios ilustrativos de esta demo · No son tarifas reales" data-en="Illustrative demo prices · Not actual rates">Precios ilustrativos de esta demo · No son tarifas reales</p></section>
+
+<div class="tabs">
+ <button class="tab active" data-cat="injectable" data-es-label="Inyectables" data-en-label="Injectables">Inyectables <span class="count">9</span></button>
+ <button class="tab" data-cat="facial" data-es-label="Faciales" data-en-label="Facials">Faciales <span class="count">5</span></button>
+ <button class="tab" data-cat="body" data-es-label="Corporales" data-en-label="Body">Corporales <span class="count">4</span></button>
+ <button class="tab" data-cat="laser" data-es-label="Láser" data-en-label="Laser">Láser <span class="count">1</span></button>
+</div>
+
+<section class="treatments">
+ <div class="cat-title" id="catTitle">Inyectables <span>· 9 tratamientos</span></div>
+
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3 data-es="Toxina botulínica" data-en="Botulinum toxin">Toxina botulínica</h3><div class="desc" data-es="Valoración para líneas de expresión y armonización facial" data-en="Assessment for expression lines and facial balance">Valoración para líneas de expresión y armonización facial</div><div class="duration">30 MIN</div></div><div class="price">$3,200 <small>MXN</small></div></div></article>
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3 data-es="Ácido hialurónico" data-en="Hyaluronic acid">Ácido hialurónico</h3><div class="desc" data-es="Perfilado y armonización según valoración médica" data-en="Contouring and balancing based on medical assessment">Perfilado y armonización según valoración médica</div><div class="duration">45 MIN</div></div><div class="price">$5,800 <small>MXN</small></div></div></article>
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3 data-es="Bioestimuladores" data-en="Biostimulators">Bioestimuladores</h3><div class="desc" data-es="Tratamiento médico estético para calidad y firmeza de la piel" data-en="Medical aesthetic treatment for skin quality and firmness">Tratamiento médico estético para calidad y firmeza de la piel</div><div class="duration">45 MIN</div></div><div class="price">$6,500 <small>MXN</small></div></div></article>
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3 data-es="Skinbooster" data-en="Skin booster">Skinbooster</h3><div class="desc" data-es="Protocolo de hidratación profunda de la piel" data-en="Deep skin hydration protocol">Protocolo de hidratación profunda de la piel</div><div class="duration">45 MIN</div></div><div class="price">$3,800 <small>MXN</small></div></div></article>
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3 data-es="Mesoterapia facial" data-en="Facial mesotherapy">Mesoterapia facial</h3><div class="desc" data-es="Aplicación personalizada según objetivos de la piel" data-en="Personalized application based on skin goals">Aplicación personalizada según objetivos de la piel</div><div class="duration">45 MIN</div></div><div class="price">$1,800 <small>MXN</small></div></div></article>
+
+ 
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3 data-es="Relleno de labios" data-en="Lip filler">Relleno de labios</h3><div class="desc" data-es="Volumen e hidratación con técnica de infiltración, según valoración médica" data-en="Volume and hydration with injection technique, based on medical assessment">Volumen e hidratación con técnica de infiltración, según valoración médica</div><div class="duration">45 MIN</div></div><div class="price">$4,800 <small>MXN</small></div></div></article>
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3>Sculptra</h3><div class="desc" data-es="Bioestimulador de colágeno para firmeza progresiva y de larga duración" data-en="Collagen biostimulator for progressive firmness and long-lasting results">Bioestimulador de colágeno para firmeza progresiva y de larga duración</div><div class="duration">45 MIN</div></div><div class="price">$8,500 <small>MXN</small></div></div></article>
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3>Rejuran</h3><div class="desc" data-es="Protocolo enfocado en calidad de la piel: textura, poro y luminosidad" data-en="Protocol focused on skin quality: texture, pores and luminosity">Protocolo enfocado en calidad de la piel: textura, poro y luminosidad</div><div class="duration">45 MIN</div></div><div class="price">$5,500 <small>MXN</small></div></div></article>
+ <article class="treatment" data-category="injectable"><div class="tr-main"><div><h3 data-es="Armonización facial" data-en="Facial harmonization">Armonización facial</h3><div class="desc" data-es="Plan integral para equilibrar proporciones respetando los rasgos" data-en="Comprehensive plan to balance proportions while respecting facial features">Plan integral para equilibrar proporciones respetando los rasgos</div><div class="duration">60 MIN</div></div><div class="price">$9,500 <small>MXN</small></div></div></article>
+
+ <article class="treatment hidden" data-category="facial"><div class="tr-main"><div><h3 data-es="Microneedling médico" data-en="Medical microneedling">Microneedling médico</h3><div class="desc" data-es="Protocolo para textura y renovación de la piel" data-en="Protocol for skin texture and renewal">Protocolo para textura y renovación de la piel</div><div class="duration">60 MIN</div></div><div class="price">$2,200 <small>MXN</small></div></div></article>
+ <article class="treatment hidden" data-category="facial"><div class="tr-main"><div><h3 data-es="Peeling químico" data-en="Chemical peel">Peeling químico</h3><div class="desc" data-es="Renovación controlada según valoración de la piel" data-en="Controlled renewal based on skin assessment">Renovación controlada según valoración de la piel</div><div class="duration">45 MIN</div></div><div class="price">$1,500 <small>MXN</small></div></div></article>
+ <article class="treatment hidden" data-category="facial"><div class="tr-main"><div><h3 data-es="Láser facial" data-en="Facial laser">Láser facial</h3><div class="desc" data-es="Protocolo médico estético para mejorar apariencia y textura" data-en="Medical aesthetic protocol to improve appearance and texture">Protocolo médico estético para mejorar apariencia y textura</div><div class="duration">45 MIN</div></div><div class="price">$2,500 <small>MXN</small></div></div></article>
+ <article class="treatment hidden" data-category="facial"><div class="tr-main"><div><h3 data-es="HIFU facial" data-en="Facial HIFU">HIFU facial</h3><div class="desc" data-es="Ultrasonido focalizado según valoración médica" data-en="Focused ultrasound based on medical assessment">Ultrasonido focalizado según valoración médica</div><div class="duration">60 MIN</div></div><div class="price">$4,500 <small>MXN</small></div></div></article>
+ <article class="treatment hidden" data-category="facial"><div class="tr-main"><div><h3 data-es="Radiofrecuencia facial" data-en="Facial radiofrequency">Radiofrecuencia facial</h3><div class="desc" data-es="Sesión enfocada en firmeza y apariencia de la piel" data-en="Session focused on skin firmness and appearance">Sesión enfocada en firmeza y apariencia de la piel</div><div class="duration">50 MIN</div></div><div class="price">$1,200 <small>MXN</small></div></div></article>
+
+ <article class="treatment hidden" data-category="body"><div class="tr-main"><div><h3 data-es="HIFU corporal" data-en="Body HIFU">HIFU corporal</h3><div class="desc" data-es="Ultrasonido focalizado para protocolos corporales" data-en="Focused ultrasound for body protocols">Ultrasonido focalizado para protocolos corporales</div><div class="duration">60 MIN</div></div><div class="price">$5,500 <small>MXN</small></div></div></article>
+ <article class="treatment hidden" data-category="body"><div class="tr-main"><div><h3 data-es="Radiofrecuencia corporal" data-en="Body radiofrequency">Radiofrecuencia corporal</h3><div class="desc" data-es="Protocolo corporal enfocado en firmeza y textura" data-en="Body protocol focused on firmness and texture">Protocolo corporal enfocado en firmeza y textura</div><div class="duration">60 MIN</div></div><div class="price">$1,800 <small>MXN</small></div></div></article>
+ <article class="treatment hidden" data-category="body"><div class="tr-main"><div><h3 data-es="Mesoterapia corporal" data-en="Body mesotherapy">Mesoterapia corporal</h3><div class="desc" data-es="Aplicación localizada según valoración médica" data-en="Localized application based on medical assessment">Aplicación localizada según valoración médica</div><div class="duration">45 MIN</div></div><div class="price">$1,600 <small>MXN</small></div></div></article>
+ <article class="treatment hidden" data-category="body"><div class="tr-main"><div><h3 data-es="Protocolo corporal personalizado" data-en="Personalized body protocol">Protocolo corporal personalizado</h3><div class="desc" data-es="Plan definido de acuerdo con objetivos y valoración" data-en="Plan defined according to goals and assessment">Plan definido de acuerdo con objetivos y valoración</div><div class="duration">60 MIN</div></div><div class="price">$2,500 <small>MXN</small></div></div></article>
+
+ <article class="treatment hidden" data-category="laser"><div class="tr-main"><div><h3 data-es="Depilación láser" data-en="Laser hair removal">Depilación láser</h3><div class="desc" data-es="Sesiones por zona, definidas según valoración y tipo de piel" data-en="Sessions by area, defined according to assessment and skin type">Sesiones por zona, definidas según valoración y tipo de piel</div><div class="duration">30 MIN</div></div><div class="price">$650 <small>MXN</small></div></div></article>
+</section>
+
+<section class="about"><div class="eyebrow" data-es="Tu atención" data-en="Your care">Tu atención</div><h3 data-es="Medicina estética con enfoque personalizado." data-en="Aesthetic medicine with a personalized approach.">Medicina estética con enfoque personalizado.</h3><p data-es="Cada cita inicia con una valoración para entender tus objetivos y explicarte las opciones disponibles antes de elegir un tratamiento." data-en="Every appointment begins with an assessment to understand your goals and explain available options before choosing a treatment.">Cada cita inicia con una valoración para entender tus objetivos y explicarte las opciones disponibles antes de elegir un tratamiento.</p><div class="specialist"><div class="avatar"></div><div><b>Dra. Elena Valdés</b><small data-es="Medicina Estética · Perfil ficticio" data-en="Aesthetic Medicine · Fictional profile">Medicina Estética · Perfil ficticio</small></div></div></section>
+
+<section class="location"><div class="eyebrow" data-es="Visítanos" data-en="Visit us">Visítanos</div><h3>VELAIRE Medicina Estética</h3><p data-es="Zona Dorada, Mexicali, Baja California.<br>Lunes a sábado · 9:00 a.m. – 7:00 p.m." data-en="Zona Dorada, Mexicali, Baja California.<br>Monday to Saturday · 9:00 a.m. – 7:00 p.m.">Zona Dorada, Mexicali, Baja California.<br>Lunes a sábado · 9:00 a.m. – 7:00 p.m.</p><a class="mapfake" href="https://www.google.com/maps/search/?api=1&query=Zona+Dorada+Mexicali+Baja+California" target="_blank" rel="noopener" style="text-decoration:none;color:#756b64;cursor:pointer"><span data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</span></a></section>
+
+
+<section class="bottom-actions">
+  <button class="utility-card" type="button" onclick="shareCard()">
+    <span class="utility-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 11l8-5M8 13l8 5"/></svg>
+    </span>
+    <span class="utility-label" data-es="COMPARTIR" data-en="SHARE">COMPARTIR</span>
+  </button>
+  <button class="utility-card" type="button" onclick="downloadVCard()">
+    <span class="utility-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M4 18c.7-3 2.7-4.8 5-4.8s4.3 1.8 5 4.8"/><path d="M18 7v6M15 10h6"/></svg>
+    </span>
+    <span class="utility-label" data-es="GUARDAR CONTACTO" data-en="SAVE CONTACT">GUARDAR CONTACTO</span>
+  </button>
+</section>
+
+<footer class="footer" data-es="Demo conceptual desarrollada para VIZUAL Business Solutions. VELAIRE, la especialista, precios y datos son ficticios y se utilizan únicamente para mostrar el funcionamiento del producto." data-en="Concept demo developed for VIZUAL Business Solutions. VELAIRE, the specialist, pricing and data are fictional and shown only to demonstrate the product.">Demo conceptual desarrollada para VIZUAL Business Solutions. VELAIRE, la especialista, precios y datos son ficticios y se utilizan únicamente para mostrar el funcionamiento del producto.</footer>
+<div style="text-align:center;padding:10px 20px 20px;font-size:12px"><a href="/agenda-digital" style="color:inherit">Conocer Agenda Digital VIZUAL ↗</a></div>
+</main>
+
+<button class="floating" onclick="openBooking()"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7 3v5M17 3v5M3.5 9.5h17"/></svg><span data-es="Agendar mi cita" data-en="Book appointment">Agendar mi cita</span></button>
+
+<div class="overlay" id="booking"><div class="sheet">
+<div class="sheethead"><b data-es="Agendar cita" data-en="Book appointment">Agendar cita</b><button class="close" onclick="closeBooking()">×</button></div>
+<div class="progress"><i class="on"></i><i></i><i></i><i></i></div>
+<section class="step on" data-step="1"><div class="eyebrow" data-es="Paso 1 de 4" data-en="Step 1 of 4">Paso 1 de 4</div><h4 data-es="¿Qué tratamiento te interesa?" data-en="Which treatment interests you?">¿Qué tratamiento te interesa?</h4>
+<button type="button" class="choice" data-service-es="Toxina botulínica" data-service-en="Botulinum toxin" data-duration="30 min"><span><b data-es="Toxina botulínica" data-en="Botulinum toxin">Toxina botulínica</b><br><small>30 min · $3,200 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Ácido hialurónico" data-service-en="Hyaluronic acid" data-duration="45 min"><span><b data-es="Ácido hialurónico" data-en="Hyaluronic acid">Ácido hialurónico</b><br><small>45 min · $5,800 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Bioestimuladores" data-service-en="Biostimulators" data-duration="45 min"><span><b data-es="Bioestimuladores" data-en="Biostimulators">Bioestimuladores</b><br><small>45 min · $6,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Skinbooster" data-service-en="Skin booster" data-duration="45 min"><span><b data-es="Skinbooster" data-en="Skin booster">Skinbooster</b><br><small>45 min · $3,800 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Mesoterapia facial" data-service-en="Facial mesotherapy" data-duration="45 min"><span><b data-es="Mesoterapia facial" data-en="Facial mesotherapy">Mesoterapia facial</b><br><small>45 min · $1,800 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Relleno de labios" data-service-en="Lip filler" data-duration="45 min"><span><b data-es="Relleno de labios" data-en="Lip filler">Relleno de labios</b><br><small>45 min · $4,800 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Sculptra" data-service-en="Sculptra" data-duration="45 min"><span><b data-es="Sculptra" data-en="Sculptra">Sculptra</b><br><small>45 min · $8,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Rejuran" data-service-en="Rejuran" data-duration="45 min"><span><b data-es="Rejuran" data-en="Rejuran">Rejuran</b><br><small>45 min · $5,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Armonización facial" data-service-en="Facial harmonization" data-duration="60 min"><span><b data-es="Armonización facial" data-en="Facial harmonization">Armonización facial</b><br><small>60 min · $9,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Microneedling médico" data-service-en="Medical microneedling" data-duration="60 min"><span><b data-es="Microneedling médico" data-en="Medical microneedling">Microneedling médico</b><br><small>60 min · $2,200 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Peeling químico" data-service-en="Chemical peel" data-duration="45 min"><span><b data-es="Peeling químico" data-en="Chemical peel">Peeling químico</b><br><small>45 min · $1,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Láser facial" data-service-en="Facial laser" data-duration="45 min"><span><b data-es="Láser facial" data-en="Facial laser">Láser facial</b><br><small>45 min · $2,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="HIFU facial" data-service-en="Facial HIFU" data-duration="60 min"><span><b data-es="HIFU facial" data-en="Facial HIFU">HIFU facial</b><br><small>60 min · $4,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Radiofrecuencia facial" data-service-en="Facial radiofrequency" data-duration="50 min"><span><b data-es="Radiofrecuencia facial" data-en="Facial radiofrequency">Radiofrecuencia facial</b><br><small>50 min · $1,200 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="HIFU corporal" data-service-en="Body HIFU" data-duration="60 min"><span><b data-es="HIFU corporal" data-en="Body HIFU">HIFU corporal</b><br><small>60 min · $5,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Radiofrecuencia corporal" data-service-en="Body radiofrequency" data-duration="60 min"><span><b data-es="Radiofrecuencia corporal" data-en="Body radiofrequency">Radiofrecuencia corporal</b><br><small>60 min · $1,800 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Mesoterapia corporal" data-service-en="Body mesotherapy" data-duration="45 min"><span><b data-es="Mesoterapia corporal" data-en="Body mesotherapy">Mesoterapia corporal</b><br><small>45 min · $1,600 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Protocolo corporal personalizado" data-service-en="Personalized body protocol" data-duration="60 min"><span><b data-es="Protocolo corporal personalizado" data-en="Personalized body protocol">Protocolo corporal personalizado</b><br><small>60 min · $2,500 MXN</small></span><span>○</span></button>
+<button type="button" class="choice" data-service-es="Depilación láser" data-service-en="Laser hair removal" data-duration="30 min"><span><b data-es="Depilación láser" data-en="Laser hair removal">Depilación láser</b><br><small>30 min · $650 MXN</small></span><span>○</span></button>
+</section>
+<section class="step" data-step="2"><div class="eyebrow" data-es="Paso 2 de 4" data-en="Step 2 of 4">Paso 2 de 4</div><h4 data-es="Elige fecha y horario" data-en="Choose date and time">Elige fecha y horario</h4><p class="tiny" data-es="Horarios de ejemplo. La cita queda pendiente de confirmación por recepción." data-en="Example times. Your appointment is subject to reception confirmation.">Horarios de ejemplo. La cita queda pendiente de confirmación por recepción.</p><div class="dategrid" id="dates"></div><div class="times" id="times"></div></section>
+<section class="step" data-step="3"><div class="eyebrow" data-es="Paso 3 de 4" data-en="Step 3 of 4">Paso 3 de 4</div><h4 data-es="¿A nombre de quién va la solicitud?" data-en="Who is requesting the appointment?">¿A nombre de quién va la solicitud?</h4><label class="field"><span data-es="Nombre" data-en="Name">Nombre</span><input id="patient" autocomplete="name" placeholder="Tu nombre"></label><label class="field"><span>WhatsApp</span>
+  <div class="phonebox">
+    <button type="button" class="countrybtn" id="countryBtn" aria-label="Seleccionar país">
+      <span class="flag" id="countryFlag">🇲🇽</span><span class="dial" id="countryDial">+52</span><span class="chev">⌄</span>
+    </button>
+    <span class="phoneDivider"></span>
+    <input id="phone" inputmode="tel" autocomplete="tel" placeholder="10 dígitos, sin lada">
+  </div>
+</label><button class="next" id="next3" data-es="Revisar cita" data-en="Review appointment">Revisar cita</button></section>
+<section class="step" data-step="4"><div class="eyebrow" data-es="Paso 4 de 4" data-en="Step 4 of 4">Paso 4 de 4</div><h4 data-es="Confirma los datos" data-en="Confirm details">Confirma los datos</h4><div class="summary" id="summary"></div><button class="next wa" id="sendWa" data-es="Enviar solicitud por WhatsApp" data-en="Send request via WhatsApp">Enviar solicitud por WhatsApp</button><button class="next ghost" onclick="goStep(1)" data-es="Cambiar datos" data-en="Change details">Cambiar datos</button><div class="tiny" data-es="Demo: se abre WhatsApp sin destinatario para no enviar mensajes a un número real. En una tarjeta de cliente el mensaje va directamente a recepción." data-en="Demo: WhatsApp opens without a recipient so no message is sent to a real number. In a client card it goes directly to reception.">Demo: se abre WhatsApp sin destinatario para no enviar mensajes a un número real. En una tarjeta de cliente el mensaje va directamente a recepción.</div></section>
+</div></div>
+
+<div class="countryOverlay" id="countryOverlay">
+ <div class="countrySheet">
+  <div class="countryHead"><b data-es="Selecciona tu país" data-en="Select your country">Selecciona tu país</b><button type="button" class="countryClose" id="countryClose">×</button></div>
+  <div class="countryList" id="countryList"></div>
+ </div>
+</div>
+
+<script>
+let lang="es";const state={service:"",duration:"",date:"",time:"",name:"",phone:"",country:{name:"México",dial:"+52",flag:"🇲🇽"}};const booking=document.getElementById("booking");
+const countries=[
+ {nameEs:"México",nameEn:"Mexico",dial:"+52",flag:"🇲🇽"},
+ {nameEs:"Estados Unidos",nameEn:"United States",dial:"+1",flag:"🇺🇸"},
+ {nameEs:"España",nameEn:"Spain",dial:"+34",flag:"🇪🇸"},
+ {nameEs:"Colombia",nameEn:"Colombia",dial:"+57",flag:"🇨🇴"},
+ {nameEs:"Argentina",nameEn:"Argentina",dial:"+54",flag:"🇦🇷"},
+ {nameEs:"Perú",nameEn:"Peru",dial:"+51",flag:"🇵🇪"},
+ {nameEs:"Chile",nameEn:"Chile",dial:"+56",flag:"🇨🇱"},
+ {nameEs:"Guatemala",nameEn:"Guatemala",dial:"+502",flag:"🇬🇹"},
+ {nameEs:"Costa Rica",nameEn:"Costa Rica",dial:"+506",flag:"🇨🇷"},
+ {nameEs:"Ecuador",nameEn:"Ecuador",dial:"+593",flag:"🇪🇨"}
+];
+const countryOverlay=document.getElementById("countryOverlay");
+function renderCountries(){
+ const list=document.getElementById("countryList"); list.innerHTML="";
+ countries.forEach(c=>{
+  const b=document.createElement("button"); b.type="button"; b.className="countryOption"+(c.dial===state.country.dial?" selected":"");
+  b.innerHTML='<span class="cflag">'+c.flag+'</span><span class="cname">'+(lang==="es"?c.nameEs:c.nameEn)+'</span><span class="cdial">'+c.dial+'</span><span class="radio"></span>';
+  b.onclick=()=>{state.country={name:lang==="es"?c.nameEs:c.nameEn,dial:c.dial,flag:c.flag};document.getElementById("countryFlag").textContent=c.flag;document.getElementById("countryDial").textContent=c.dial;countryOverlay.classList.remove("open");document.getElementById("phone").focus();renderCountries()};
+  list.appendChild(b);
+ });
+}
+document.getElementById("countryBtn").onclick=()=>{renderCountries();countryOverlay.classList.add("open")};
+document.getElementById("countryClose").onclick=()=>countryOverlay.classList.remove("open");
+countryOverlay.addEventListener("click",e=>{if(e.target===countryOverlay)countryOverlay.classList.remove("open")});
+function setLang(l){lang=l;document.documentElement.lang=l;document.getElementById("esBtn").classList.toggle("active",l==="es");document.getElementById("enBtn").classList.toggle("active",l==="en");document.querySelectorAll("[data-es][data-en]").forEach(el=>el.innerHTML=el.dataset[l]);document.querySelectorAll("[data-es-label][data-en-label]").forEach(el=>{const count=el.querySelector(".count")?.outerHTML||"";el.innerHTML=(l==="es"?el.dataset.esLabel:el.dataset.enLabel)+" "+count});updateCatTitle(document.querySelector(".tab.active")?.dataset.cat||"injectable");buildDates()}
+document.getElementById("esBtn").onclick=()=>setLang("es");document.getElementById("enBtn").onclick=()=>setLang("en");
+function openBooking(){booking.classList.add("open");document.body.style.overflow="hidden"}function closeBooking(){booking.classList.remove("open");document.body.style.overflow=""}
+booking.addEventListener("click",e=>{if(e.target===booking)closeBooking()});
+function updateCatTitle(cat){const names={injectable:["Inyectables","Injectables",9],facial:["Faciales","Facials",5],body:["Corporales","Body",4],laser:["Láser","Laser",1]};const n=names[cat];document.getElementById("catTitle").innerHTML=(lang==="es"?n[0]:n[1])+' <span>· '+n[2]+' '+(lang==="es"?"tratamientos":"treatments")+'</span>'}
+document.querySelectorAll(".tab").forEach(tab=>tab.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));tab.classList.add("active");const cat=tab.dataset.cat;document.querySelectorAll(".treatment").forEach(x=>x.classList.toggle("hidden",x.dataset.category!==cat));updateCatTitle(cat)});
+function goStep(n){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",Number(s.dataset.step)===n));document.querySelectorAll(".progress i").forEach((p,i)=>p.classList.toggle("on",i<n));document.querySelector(".sheet").scrollTo({top:0,behavior:"instant"})}
+document.querySelectorAll(".choice").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");state.service=lang==="es"?btn.dataset.serviceEs:btn.dataset.serviceEn;state.duration=btn.dataset.duration;setTimeout(()=>goStep(2),140)});
+function buildDates(){const box=document.getElementById("dates");box.innerHTML="";const labelsEs=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],labelsEn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];let added=0,offset=1;while(added<6){const d=new Date();d.setDate(d.getDate()+offset);offset++;if(d.getDay()===0)continue;const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const b=document.createElement("button");b.className="datebtn";b.dataset.value=iso;const labels=lang==="es"?labelsEs:labelsEn;b.innerHTML="<small>"+labels[d.getDay()]+"</small><b>"+d.getDate()+"</b><small>"+d.toLocaleDateString(lang==="es"?"es-MX":"en-US",{month:"short"})+"</small>";b.onclick=function(){document.querySelectorAll(".datebtn").forEach(x=>x.classList.remove("selected"));this.classList.add("selected");state.date=this.dataset.value;if(validateSlot())setTimeout(()=>goStep(3),140)};box.appendChild(b);added++}const times=["10:00","11:30","13:00","16:00","17:30","19:00"],tb=document.getElementById("times");tb.innerHTML="";times.forEach(t=>{const b=document.createElement("button");b.className="timebtn";b.textContent=t;b.onclick=function(){document.querySelectorAll(".timebtn").forEach(x=>x.classList.remove("selected"));this.classList.add("selected");state.time=t;validateSlot();if(state.date&&state.time){setTimeout(()=>goStep(3),140)}};tb.appendChild(b)})}
+function validateSlot(){return !!(state.date&&state.time)}buildDates();
+document.getElementById("next3").onclick=()=>{const n=document.getElementById("patient").value.trim(),p=document.getElementById("phone").value.trim();if(!state.service||!state.date||!state.time){goStep(1);return}if(!n||!p){alert(lang==="es"?"Escribe tu nombre y WhatsApp para continuar.":"Enter your name and WhatsApp to continue.");return}state.name=n;state.phone=state.country.dial+" "+p;const pretty=new Date(state.date+"T12:00:00").toLocaleDateString(lang==="es"?"es-MX":"en-US",{weekday:"long",day:"numeric",month:"long"});const summary=document.getElementById("summary");summary.textContent=[state.service,"Dra. Elena Valdés",pretty+" · "+state.time,"",(lang==="es"?"Paciente":"Patient"),state.name+" · "+state.phone].join("\n");summary.style.whiteSpace="pre-line";goStep(4)};
+document.getElementById("sendWa").onclick=()=>{const pretty=new Date(state.date+"T12:00:00").toLocaleDateString(lang==="es"?"es-MX":"en-US",{weekday:"long",day:"numeric",month:"long"});const lines=lang==="es"?["Hola, quisiera solicitar una cita en VELAIRE Medicina Estética.","","Tratamiento: "+state.service,"Especialista: Dra. Elena Valdés","Fecha: "+pretty,"Hora: "+state.time,"Nombre: "+state.name,"WhatsApp: "+state.phone,"","¿Me ayudan a confirmar disponibilidad?"]:["Hello, I would like to request an appointment at VELAIRE Aesthetic Medicine.","","Treatment: "+state.service,"Specialist: Dr. Elena Valdés","Date: "+pretty,"Time: "+state.time,"Name: "+state.name,"WhatsApp: "+state.phone,"","Could you please confirm availability?"];window.open("https://wa.me/?text="+encodeURIComponent(lines.join("\n")),"_blank")};
+
+async function shareCard(){
+  const data={title:"VELAIRE Medicina Estética",text:lang==="es"?"Conoce nuestra tarjeta digital y agenda tu cita.":"View our digital card and book your appointment.",url:location.href};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}
+  else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert(lang==="es"?"Enlace copiado.":"Link copied.");}
+}
+function downloadVCard(){
+  const lines=["BEGIN:VCARD","VERSION:3.0","FN:VELAIRE Medicina Estética (DEMO)","ORG:VELAIRE Medicina Estética (DEMO)","URL:"+location.href,"ADR:;;Mexicali;Baja California;;;Mexico","END:VCARD"];
+  const blob=new Blob([lines.join("\r\n")],{type:"text/vcard;charset=utf-8"});
+  const href=URL.createObjectURL(blob);const a=document.createElement("a");a.href=href;a.download="VELAIRE-Medicina-Estetica.vcf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+}
+
+
+const mainBookingCta=document.getElementById("mainBookingCta");
+const floatingBooking=document.querySelector(".floating");
+if(mainBookingCta&&floatingBooking){
+  const observer=new IntersectionObserver(([entry])=>{
+    floatingBooking.classList.toggle("show",!entry.isIntersecting);
+  },{threshold:0.15});
+  observer.observe(mainBookingCta);
+}
+</script>
+</body></html>
