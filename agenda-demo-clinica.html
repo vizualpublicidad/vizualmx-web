@@ -511,6 +511,20 @@ button,a{font:inherit}.wrap{max-width:540px;margin:0 auto;min-height:100vh;backg
   }
 }
 
+
+/* Share the VELAIRE demo from the bottom of the page. */
+.vela-qr{box-sizing:border-box;width:min(540px,calc(100% - 56px));margin:0 auto 2px;text-align:center;color:#302420}
+.vela-qr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 16px;border:1px solid #e8ddd5;border-radius:16px;background:#fff;color:#302420;font-size:13px;font-weight:650}
+.vela-qr summary::-webkit-details-marker{display:none}
+.vela-qr summary:hover{border-color:#c7a89b}
+.vela-qr summary:focus-visible,.vela-qr a:focus-visible{outline:2px solid #76574d;outline-offset:3px}
+.vela-qr summary svg{width:19px;height:19px;stroke:#76574d;fill:none;stroke-width:1.7}
+.vela-qr .qr-chevron{width:13px;height:13px}
+.vela-qr[open] .qr-chevron{transform:rotate(180deg)}
+.wrap:has(.vela-qr[open]) ~ .floating{display:none}
+.vela-qr-panel{padding:15px 8px 4px}
+.vela-qr-panel img{display:block;width:205px;height:auto;max-width:100%;margin:0 auto 8px;border-radius:8px}
+.vela-qr-panel a{display:inline-flex;min-height:44px;align-items:center;font-size:13px;font-weight:650;color:#694c43;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -615,6 +629,18 @@ button,a{font:inherit}.wrap{max-width:540px;margin:0 auto;min-height:100vh;backg
 
 <footer class="footer" data-es="Demo conceptual desarrollada para VIZUAL Business Solutions. VELAIRE, la especialista, precios y datos son ficticios y se utilizan únicamente para mostrar el funcionamiento del producto." data-en="Concept demo developed for VIZUAL Business Solutions. VELAIRE, the specialist, pricing and data are fictional and shown only to demonstrate the product.">Demo conceptual desarrollada para VIZUAL Business Solutions. VELAIRE, la especialista, precios y datos son ficticios y se utilizan únicamente para mostrar el funcionamiento del producto.</footer>
 <div style="text-align:center;padding:10px 20px 20px;font-size:12px"><a href="/agenda-digital" style="color:inherit">Conocer Agenda Digital VIZUAL ↗</a></div>
+
+<details class="vela-qr">
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h3v3h3v3m-6 0v-3m6-3v-2"/></svg>
+    <span data-es="Ver código QR" data-en="View QR code">Ver código QR</span>
+    <svg class="qr-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  </summary>
+  <div class="vela-qr-panel">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgMzcgMzciIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTAgMGgzN3YzN0gweiIvPjxwYXRoIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQgNC41aDdtMiAwaDJtMiAwaDFtMiAwaDFtMSAwaDNtMSAwaDdNNCA1LjVoMW01IDBoMW0zIDBoOG0yIDBoMW0xIDBoMW01IDBoMU00IDYuNWgxbTEgMGgzbTEgMGgxbTEgMGgybTEgMGgybTIgMGgxbTYgMGgxbTEgMGgzbTEgMGgxTTQgNy41aDFtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMiAwaDFtNCAwaDFtMSAwaDNtMSAwaDFNNCA4LjVoMW0xIDBoM20xIDBoMW0xIDBoMW00IDBoMW0yIDBoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMU00IDkuNWgxbTUgMGgxbTEgMGgxbTYgMGgxbTQgMGgxbTEgMGgxbTUgMGgxTTQgMTAuNWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3TTEyIDExLjVoMW01IDBoM20yIDBoMk00IDEyLjVoMW0xIDBoNW0yIDBoMm0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoNU02IDEzLjVoMW0yIDBoMW0xIDBoNW00IDBoNG0xIDBoNG0zIDBoMU00IDE0LjVoMW0yIDBoNG0xIDBoMm0zIDBoMW0xIDBoM20yIDBoMm0xIDBoMk02IDE1LjVoMW0xIDBoMm0xIDBoMW00IDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0yIDBoM20xIDBoMU00IDE2LjVoMm0yIDBoNG0yIDBoMm0xIDBoM20xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMk00IDE3LjVoNG0zIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0xIDBoN20zIDBoMU00IDE4LjVoMW0xIDBoMW0yIDBoMm0yIDBoMm0xIDBoMW0yIDBoMm0zIDBoMW0xIDBoMW0yIDBoMk03IDE5LjVoMW0xIDBoMW0yIDBoMm00IDBoM20xIDBoNG01IDBoMU01IDIwLjVoMm0yIDBoM20yIDBoMW02IDBoMW0xIDBoMW0zIDBoMW0xIDBoMk00IDIxLjVoMW0xIDBoMm00IDBoMW0yIDBoM200IDBoN20xIDBoMW0xIDBoMU00IDIyLjVoMW0xIDBoMm0xIDBoMm00IDBoMW0xIDBoNG0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMU00IDIzLjVoMW00IDBoMW00IDBoMm0xIDBoMW0yIDBoMW0yIDBoMW03IDBoMU00IDI0LjVoMW01IDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMm0xIDBoNW0xIDBoM00xMiAyNS41aDFtNyAwaDNtMSAwaDFtMyAwaDVNNCAyNi41aDdtNCAwaDFtMyAwaDJtMiAwaDJtMSAwaDFtMSAwaDNNNCAyNy41aDFtNSAwaDFtMSAwaDFtMiAwaDFtMiAwaDNtMiAwaDJtMyAwaDFtMiAwaDFNNCAyOC41aDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtNiAwaDFtMiAwaDVtMSAwaDNNNCAyOS41aDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtNCAwaDRNNCAzMC41aDFtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDJtMiAwaDJtMiAwaDJtMSAwaDZNNCAzMS41aDFtNSAwaDFtMiAwaDFtMSAwaDJtMiAwaDJtMSAwaDFtMSAwaDNtMiAwaDFtMSAwaDFNNCAzMi41aDdtMSAwaDFtMyAwaDRtMSAwaDFtMyAwaDFtMSAwaDQiLz48L3N2Zz4K" alt="QR · https://vizualmx.com/agenda-demo-clinica" width="205" height="205" loading="lazy">
+    <a href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgMzcgMzciIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTAgMGgzN3YzN0gweiIvPjxwYXRoIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQgNC41aDdtMiAwaDJtMiAwaDFtMiAwaDFtMSAwaDNtMSAwaDdNNCA1LjVoMW01IDBoMW0zIDBoOG0yIDBoMW0xIDBoMW01IDBoMU00IDYuNWgxbTEgMGgzbTEgMGgxbTEgMGgybTEgMGgybTIgMGgxbTYgMGgxbTEgMGgzbTEgMGgxTTQgNy41aDFtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMiAwaDFtNCAwaDFtMSAwaDNtMSAwaDFNNCA4LjVoMW0xIDBoM20xIDBoMW0xIDBoMW00IDBoMW0yIDBoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMU00IDkuNWgxbTUgMGgxbTEgMGgxbTYgMGgxbTQgMGgxbTEgMGgxbTUgMGgxTTQgMTAuNWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3TTEyIDExLjVoMW01IDBoM20yIDBoMk00IDEyLjVoMW0xIDBoNW0yIDBoMm0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoNU02IDEzLjVoMW0yIDBoMW0xIDBoNW00IDBoNG0xIDBoNG0zIDBoMU00IDE0LjVoMW0yIDBoNG0xIDBoMm0zIDBoMW0xIDBoM20yIDBoMm0xIDBoMk02IDE1LjVoMW0xIDBoMm0xIDBoMW00IDBoMW0xIDBoMW0zIDBoMW0xIDBoMW0yIDBoM20xIDBoMU00IDE2LjVoMm0yIDBoNG0yIDBoMm0xIDBoM20xIDBoMW0xIDBoMW0zIDBoMW0xIDBoMk00IDE3LjVoNG0zIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0xIDBoN20zIDBoMU00IDE4LjVoMW0xIDBoMW0yIDBoMm0yIDBoMm0xIDBoMW0yIDBoMm0zIDBoMW0xIDBoMW0yIDBoMk03IDE5LjVoMW0xIDBoMW0yIDBoMm00IDBoM20xIDBoNG01IDBoMU01IDIwLjVoMm0yIDBoM20yIDBoMW02IDBoMW0xIDBoMW0zIDBoMW0xIDBoMk00IDIxLjVoMW0xIDBoMm00IDBoMW0yIDBoM200IDBoN20xIDBoMW0xIDBoMU00IDIyLjVoMW0xIDBoMm0xIDBoMm00IDBoMW0xIDBoNG0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMU00IDIzLjVoMW00IDBoMW00IDBoMm0xIDBoMW0yIDBoMW0yIDBoMW03IDBoMU00IDI0LjVoMW01IDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMm0xIDBoNW0xIDBoM00xMiAyNS41aDFtNyAwaDNtMSAwaDFtMyAwaDVNNCAyNi41aDdtNCAwaDFtMyAwaDJtMiAwaDJtMSAwaDFtMSAwaDNNNCAyNy41aDFtNSAwaDFtMSAwaDFtMiAwaDFtMiAwaDNtMiAwaDJtMyAwaDFtMiAwaDFNNCAyOC41aDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtNiAwaDFtMiAwaDVtMSAwaDNNNCAyOS41aDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtNCAwaDRNNCAzMC41aDFtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDJtMiAwaDJtMiAwaDJtMSAwaDZNNCAzMS41aDFtNSAwaDFtMiAwaDFtMSAwaDJtMiAwaDJtMSAwaDFtMSAwaDNtMiAwaDFtMSAwaDFNNCAzMi41aDdtMSAwaDFtMyAwaDRtMSAwaDFtMyAwaDFtMSAwaDQiLz48L3N2Zz4K" download="QR-VELAIRE.svg" data-es="Guardar código QR" data-en="Save QR code">Guardar código QR</a>
+  </div>
+</details>
 </main>
 
 <button class="floating" onclick="openBooking()"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7 3v5M17 3v5M3.5 9.5h17"/></svg><span data-es="Agendar mi cita" data-en="Book appointment">Agendar mi cita</span></button>
