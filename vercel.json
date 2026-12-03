@@ -5,6 +5,10 @@
     {
       "source": "/velaire-logo.webp",
       "destination": "https://vizual-agenda-demo-estetica.vercel.app/velaire-logo.webp"
+    },
+    {
+      "source": "/tarjeta-carlo",
+      "destination": "/carlobejarano"
     }
   ],
   "buildCommand": "s='npx --yes --package=sharp-cli@5.2.0 sharp -i assets/carlobejarano.png'; $s -o assets/carlobejarano-social.jpg -f jpeg -q 78 resize 800 800 && for n in 192 512; do $s -o assets/carlobejarano-icon-$n.png -f png resize $n $n || exit 1; done",
