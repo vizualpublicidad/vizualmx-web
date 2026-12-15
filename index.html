@@ -35,7 +35,7 @@
 #vz-newyear *{box-sizing:border-box}
 #vz-newyear .vz-close{position:sticky;top:10px;float:right;z-index:2;margin:10px 10px -54px 0;display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff40;border-radius:50%;color:#fff;background:#151515e8;font:26px/1 system-ui;cursor:pointer}
 #vz-newyear .vz-art{width:100%;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse at 95% 10%,#63451b 0%,transparent 48%),linear-gradient(145deg,#10151a,#08090a 70%);padding:32px 20px;text-align:center}
-#vz-newyear .vz-art:has(img){padding:0}
+#vz-newyear .vz-art:has(img:not([hidden])){padding:0}#vz-newyear .vz-art img[hidden],#vz-newyear .vz-art-copy[hidden]{display:none}
 #vz-newyear .vz-art img{width:100%;height:100%;object-fit:contain;display:block}
 #vz-newyear .vz-art-copy{display:grid;gap:12px;align-content:center;justify-items:center}
 #vz-newyear .vz-kicker{font-size:11px;letter-spacing:.15em;color:#e4bf77;text-transform:uppercase;font-weight:700}
@@ -51,7 +51,7 @@
 #vz-newyear .vz-secondary{display:block;padding:10px;color:#ead7ae;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 #vz-newyear .vz-terms{font-size:11px;color:#c3bdb1}
 #vz-newyear a:focus-visible,#vz-newyear button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media(max-height:700px){#vz-newyear{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}#vz-newyear .vz-art{aspect-ratio:auto;min-height:240px;padding:24px 16px}#vz-newyear .vz-art:has(img){padding:0;min-height:0}#vz-newyear .vz-art img{aspect-ratio:1;max-height:calc(100dvh - 190px);height:auto}#vz-newyear .vz-art-copy{gap:8px}#vz-newyear .vz-actions{padding:12px 14px;gap:5px}}
+@media(max-height:700px){#vz-newyear{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}#vz-newyear .vz-art{aspect-ratio:auto;min-height:240px;padding:24px 16px}#vz-newyear .vz-art:has(img:not([hidden])){padding:0;min-height:0}#vz-newyear .vz-art img{aspect-ratio:1;max-height:calc(100dvh - 190px);height:auto}#vz-newyear .vz-art-copy{gap:8px}#vz-newyear .vz-actions{padding:12px 14px;gap:5px}}
 @media(prefers-reduced-motion:reduce){#vz-newyear *{transition:none!important}}
 </style>
 </head>
@@ -331,6 +331,7 @@ Tu navegador no puede reproducir este video. <a href="assets/hero/vizual-busines
 <button type="button" class="vz-close" aria-label="Cerrar promoción" autofocus>×</button>
 <div class="vz-art">
 <!-- Sustituir este bloque provisional por el arte cuadrado oficial al recibirlo. -->
+<img id="vz-newyear-image" hidden width="1500" height="1500" alt="Arranca 2027 con redes que atraigan clientes. Estrategia, contenido y gestión de redes sociales por $2,850 MXN al mes. Paga tres meses y recibe el cuarto gratis. Sin pagos adelantados. Solo diez lugares, válido hasta el 31 de diciembre de 2026.">
 <div class="vz-art-copy">
 <span class="vz-kicker">Promoción de Año Nuevo</span>
 <h2>Arranca 2027 con redes que atraigan clientes</h2>
@@ -381,6 +382,9 @@ Tu navegador no puede reproducir este video. <a href="assets/hero/vizual-busines
     try { dialog.showModal(); } catch { return; }
     try { localStorage.setItem(key, String(Date.now())); } catch {}
   };
+  const art = dialog.querySelector('#vz-newyear-image');
+  art.addEventListener('load', () => { art.hidden = false; dialog.querySelector('.vz-art-copy').hidden = true; });
+  art.src = '/assets/promo-enero-2027.webp';
   setTimeout(show, 5000);
 })();
 </script>
