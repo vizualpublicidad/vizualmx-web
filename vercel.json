@@ -12,5 +12,12 @@
     }
   ],
   "buildCommand": "s='npx --yes --package=sharp-cli@5.2.0 sharp -i assets/carlobejarano.png'; $s -o assets/carlobejarano-social.jpg -f jpeg -q 78 resize 800 800 && for n in 192 512; do $s -o assets/carlobejarano-icon-$n.png -f png resize $n $n || exit 1; done",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/promo",
+      "destination": "https://wa.me/526861992711?text=%C2%A1Hola!%20Me%20interesa%20la%20promoci%C3%B3n%20de%20A%C3%B1o%20Nuevo%20de%20%242%2C850%20mensuales.%20Quiero%20apartar%20mi%20lugar%20y%20conocer%20m%C3%A1s%20detalles.",
+      "permanent": false
+    }
+  ]
 }
