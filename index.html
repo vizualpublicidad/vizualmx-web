@@ -47,7 +47,13 @@
 #vz-newyear .vz-actions{display:grid;gap:10px;padding:16px 20px 20px;text-align:center;border-top:1px solid #ffffff15}
 #vz-newyear .vz-whatsapp{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;background:linear-gradient(115deg,#c69235,#ffe6a1 48%,#c9963e);color:#171107;text-decoration:none;font-size:15px;font-weight:800;padding:12px 15px;transition:transform .2s,box-shadow .2s}
 #vz-newyear .vz-whatsapp:hover{transform:translateY(-1px);box-shadow:0 4px 20px #e7c47535}
-#vz-newyear .vz-whatsapp svg{width:23px;height:23px;flex:none}
+#vz-newyear .vz-whatsapp{isolation:isolate;gap:10px}
+#vz-newyear .vz-whatsapp::after{content:"";position:absolute;z-index:0;pointer-events:none;top:0;bottom:0;left:-55%;width:44%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.12) 25%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.12) 75%,transparent);transform:skewX(-22deg);animation:vzNewyearShine 4.2s ease-in-out infinite}
+#vz-newyear .vz-whatsapp .vz-wa-icon{position:relative;z-index:1;width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;background:#1b1710;color:#ffe7ad}
+#vz-newyear .vz-whatsapp .vz-wa-icon svg{display:block;width:23px;height:23px;fill:currentColor}
+#vz-newyear .vz-whatsapp .vz-wa-label{position:relative;z-index:1}
+@keyframes vzNewyearShine{0%,56%{left:-55%}85%,100%{left:125%}}
+@media(prefers-reduced-motion:reduce){#vz-newyear .vz-whatsapp::after{animation:none;display:none}}
 #vz-newyear .vz-secondary{display:block;padding:10px;color:#ead7ae;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 #vz-newyear .vz-terms{font-size:11px;color:#c3bdb1}
 #vz-newyear a:focus-visible,#vz-newyear button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -346,7 +352,7 @@ Tu navegador no puede reproducir este video. <a href="assets/hero/vizual-busines
 </div>
 <div class="vz-actions">
 <a class="vz-whatsapp" href="https://wa.me/526861992711?text=%C2%A1Hola!%20Me%20interesa%20la%20promoci%C3%B3n%20de%20A%C3%B1o%20Nuevo%20de%20%242%2C850%20mensuales.%20Quiero%20apartar%20mi%20lugar%20y%20conocer%20m%C3%A1s%20detalles." target="_blank" rel="noopener noreferrer" data-track-event="whatsapp_click" data-track-placement="popup_newyear_2027" data-track-interest="social_media">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.8A8 8 0 0 1 8.2 18.9L4 20l1.2-4A8 8 0 1 1 20 11.8Z"/><path d="M8.5 8.5c0 3.5 3.5 7 7 7l1-2-2-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-2Z"/></svg> Apartar mi lugar por WhatsApp</a>
+<span class="vz-wa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.496.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.254c.002-5.45 4.436-9.884 9.888-9.884 2.64.001 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.878-9.885 9.878m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="vz-wa-label">Apartar mi lugar por WhatsApp</span></a>
 <a class="vz-secondary" href="/contacto" data-track-event="contact_click" data-track-placement="popup_newyear_2027" data-track-interest="social_media">Prefiero el formulario de contacto</a>
 <p class="vz-terms">Inicio de servicio: enero 2027. Sujeto a disponibilidad.</p>
 </div>
